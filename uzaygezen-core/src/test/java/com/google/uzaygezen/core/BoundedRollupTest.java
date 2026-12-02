@@ -31,7 +31,6 @@ import org.junit.Test;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
-import com.google.common.collect.Iterators;
 import com.google.common.collect.Lists;
 import com.google.common.primitives.Ints;
 import com.google.uzaygezen.core.TestUtils.IntArrayCallback;
@@ -53,7 +52,7 @@ public class BoundedRollupTest {
   public void rootOnly() {
     BoundedRollup<Integer, LongContent> rollup =
         BoundedRollup.create(TestUtils.ZERO_LONG_CONTENT, Integer.MAX_VALUE);
-    rollup.feedRow(Iterators.<Integer>emptyIterator(), TestUtils.ONE_LONG_CONTENT);
+    rollup.feedRow(java.util.Collections.<Integer>emptyIterator(), TestUtils.ONE_LONG_CONTENT);
     MapNode<Integer, LongContent> actual = rollup.finish();
     MapNode<Integer, LongContent> expected = leaf();
     Assert.assertEquals(expected, actual);
@@ -65,7 +64,7 @@ public class BoundedRollupTest {
         BoundedRollup.create(TestUtils.ZERO_LONG_CONTENT, Integer.MAX_VALUE);
     int n = 10;
     for (int i = 0; i < n; ++i) {
-      rollup.feedRow(Iterators.<Integer>emptyIterator(), TestUtils.ONE_LONG_CONTENT);
+      rollup.feedRow(java.util.Collections.<Integer>emptyIterator(), TestUtils.ONE_LONG_CONTENT);
     }
     MapNode<Integer, LongContent> actual = rollup.finish();
     MapNode<Integer, LongContent> expected = leaf(n);
